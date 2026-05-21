@@ -1,0 +1,11 @@
+services:
+  api:
+    build: .
+    container_name: eventledger-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - EVENTLEDGER_DB_PATH=/app/data/eventledger.sqlite
+    restart: unless-stopped
